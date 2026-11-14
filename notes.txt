@@ -1,0 +1,28 @@
+CARGO_TARGET_DIR=/home/theman/tauri-build npm run build
+cargo clean -v
+
+Quick build commands (run in the application folder)
+Full prerequisites and troubleshooting: docs/BUILD.md
+
+Windows: install vs_BuildTools.exe first, selecting Desktop development with C++,
+MSVC x64/x86 build tools, and Windows 10/11 SDK. Then reopen Developer PowerShell.
+  rustup target add x86_64-pc-windows-msvc
+  npm ci
+  npm run build -- --target x86_64-pc-windows-msvc
+  npm run release -- --target x86_64-pc-windows-msvc
+
+macOS universal (Xcode Command Line Tools required):
+  rustup target add aarch64-apple-darwin x86_64-apple-darwin
+  npm ci
+  npm run build -- --target universal-apple-darwin
+  npm run release -- --target universal-apple-darwin
+
+Linux: install GTK/WebKitGTK 4.1/OpenSSL development packages listed in BUILD.md.
+Keep compiler output on a local disk when source is on a shared/USB filesystem.
+  npm ci
+  CARGO_TARGET_DIR="$HOME/.cache/library-downloader-build" npm run build
+  CARGO_TARGET_DIR="$HOME/.cache/library-downloader-build" npm run release
+
+Portable binary folders and manifests: dist/portable/Downloader/
+Per-platform binary archives: dist/releases/
+Copy the binaries onto the USB. No Creator playbook changes are required.

@@ -1,0 +1,17 @@
+{
+  "name": "library-usb-downloader",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "release": "node packaging/release.cjs",
+    "dev": "tauri dev --features desktop",
+    "build": "tauri build --features desktop",
+    "build:linux:installers": "node packaging/linux/build-installers.cjs",
+    "build:linux:usb": "tauri build --features desktop --bundles appimage",
+    "test": "node --test tests/model.test.cjs tests/ui.test.cjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "jsdom": "^26.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+/* Shared style.css is copied unchanged from the Pi downloader. */
+.drive-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.drive-controls label{color:var(--dim);font-size:13px}
+.drive-controls select{flex:1;min-width:200px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px;font:inherit}
+#drive-path{font-size:12px;overflow-wrap:anywhere;margin-top:6px}
+.storage>div:first-child{min-width:0}
+.job small{color:var(--dim);display:block;font-size:11px;overflow-wrap:anywhere}
+#upcoming-panel{padding:12px 0 24px}
+.clone-fields{display:flex;gap:20px;flex-wrap:wrap;margin:20px 0}.clone-fields label{flex:1;min-width:250px}.clone-fields select,#clone-confirmation{display:block;width:100%;margin:8px 0 16px;padding:11px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;font:inherit}.clone-actions{display:flex;gap:12px;margin:18px 0}#clone-confirm-label{color:var(--accent)}.sources{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.source .warning{max-height:6em;overflow:auto}#import-folder{margin-left:10px}.file-details{font-size:12px;color:var(--dim)}

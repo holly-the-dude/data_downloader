@@ -1,0 +1,20 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm", "appimage"],
+    "category": "Utility",
+    "shortDescription": "Download verified content onto a Library USB drive",
+    "longDescription": "Manage a Library USB from your own computer. Download maps, routing extracts, ZIMs, and PDF collections; import files and ZIPs; clone external disks.",
+    "license": "BSD-2-Clause",
+    "licenseFile": "../LICENSE",
+    "linux": {
+      "deb": {
+        "files": { "/usr/share/doc/library-usb-downloader/copyright": "../LICENSE" }
+      },
+      "rpm": {
+        "depends": ["webkit2gtk4.1", "gtk3"],
+        "files": { "/usr/share/licenses/library-usb-downloader/LICENSE": "../LICENSE" }
+      }
+    }
+  }
+}

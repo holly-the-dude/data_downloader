@@ -1,0 +1,37 @@
+[package]
+name = "library-usb-downloader"
+version = "0.2.0"
+edition = "2021"
+description = "Portable Library USB content downloader"
+license = "BSD-2-Clause"
+
+[lib]
+name = "library_usb_downloader"
+
+[[bin]]
+name = "library-usb-downloader"
+required-features = ["desktop"]
+
+[features]
+default = []
+desktop = ["dep:tauri", "dep:tauri-build", "dep:rfd"]
+
+[build-dependencies]
+tauri-build = { version = "2", optional = true , features = [] }
+
+[dependencies]
+tauri = { version = "2", optional = true , features = [] }
+rfd = { version = "0.15", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls", "native-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+fs2 = "0.4"
+scraper = "0.24"
+roxmltree = "0.21"
+percent-encoding = "2"
+md-5 = "0.10"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+[target.'cfg(target_os = "macos")'.dependencies]
+plist = "1"

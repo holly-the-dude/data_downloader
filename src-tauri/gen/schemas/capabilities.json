@@ -1,0 +1,1 @@
+{"main":{"identifier":"main","description":"Local downloader window; files and network are handled by Rust commands.","local":true,"windows":["main"],"permissions":["core:default"]}}

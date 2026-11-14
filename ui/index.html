@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library USB Downloader</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desktop.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap topbar"><a href="index.html">LIBRARY <span>Content manager</span></a><span class="badge">USB Data Download</span></div></header>
+  <main class="wrap">
+    <section id="internet-panel" class="panel" role="status" aria-live="polite"><p id="internet-message">Checking this computer’s internet connection…</p></section>
+    <div class="heading"><div><p class="eyebrow">BUILD YOUR OFFLINE LIBRARY</p><h1>Bring knowledge with you.</h1><p>Use this computer to download content directly onto your Library USB drive.</p></div><button id="refresh" class="secondary" disabled>Refresh sources</button></div>
+    <section class="panel storage" aria-labelledby="storage-title">
+      <div><h2 id="storage-title">Library USB drive</h2><p id="storage-text">Looking for a Library drive…</p><p id="drive-path"></p></div>
+      <div class="meter"><progress id="storage-meter" max="100" value="0" aria-label="Storage used"></progress><p id="storage-detail"></p></div>
+    </section>
+    <div class="drive-controls"><label for="drives">Detected Library folders</label><select id="drives"><option value="">Choose a drive…</option></select><button id="use-drive" class="secondary" disabled>Use drive</button><button id="choose-drive" class="secondary">Choose folder…</button><button id="scan" class="secondary">Scan again</button></div>
+    <p class="hint">Choose the USB root containing wiki and maps, or library and music folders. Confirm the path above before downloading.</p>
+    <div id="notice" role="alert" hidden></div>
+    <section id="sources" class="sources" aria-label="Download sources"></section>
+    <section class="panel" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><h2 id="catalog-title">Available downloads</h2><p id="destination">Select a Library USB drive to see its destination.</p></div><span id="count" class="badge">0 files</span></div>
+      <div class="tabs" role="group" aria-label="Content type">
+        <button data-source="maps" aria-pressed="true">OpenStreetMap tiles</button>
+        <button data-source="streetzim" aria-pressed="false">StreetZim maps</button>
+        <button data-source="routing" aria-pressed="false">Routing</button>
+        <button data-source="wiki" aria-pressed="false">ZIM Library</button>
+        <button data-source="survivor" aria-pressed="false">Survivor Library</button>
+        <button data-source="upload" aria-pressed="false">Add files</button>
+        <button data-source="clone" aria-pressed="false">Clone drive</button>
+      </div>
+      <div id="download-panel">
+        <div class="filters"><label class="search">Search downloads<input id="search" type="search" placeholder="Search a region or filename"></label><label><input id="fits" type="checkbox"> Fits available space</label></div>
+        <div id="zim-filters" class="filters zim-filters" hidden><label>Language<select id="language"><option value="">All languages</option><option value="eng" selected>English</option></select></label><label>Collection<select id="collection"><option value="">All collections</option></select></label><label><input id="latest" type="checkbox" checked> Latest editions only</label></div>
+        <p id="source-hint" class="hint"></p>
+        <div class="table-scroll"><table><thead><tr><th scope="col"><input id="select-page" type="checkbox" aria-label="Select eligible files on this page"></th><th scope="col">File / collection</th><th scope="col">Download size</th><th scope="col">Status</th></tr></thead><tbody id="files"></tbody></table></div>
+        <div class="pager"><button id="previous" class="secondary">Previous</button><span id="page">Page 1 of 1</span><button id="next" class="secondary">Next</button></div>
+        <div class="selection"><div><strong id="selected">No files selected</strong><p>Downloads run one at a time. Keep this app open and the USB connected.</p></div><button id="download" disabled>Download selected</button></div>
+      </div>
+      <section id="upload-panel" aria-label="Add local files" hidden>
+        <fieldset id="upload-controls"><legend>Choose where to save your files</legend><div class="upload-types">
+          <label><input type="radio" name="category" value="music" checked> Music files</label>
+          <label><input type="radio" name="category" value="data"> Data files</label>
+          <label><input type="radio" name="category" value="ebooks"> Ebooks</label>
+        </div></fieldset>
+        <p id="upload-destination"></p><p class="hint">Files and folder structure are preserved. ZIPs expand beside their original path after every entry passes validation and CRC checks. Existing files are kept. Empty folders are skipped; symlinks and special files are rejected.</p>
+        <button id="import" disabled>Choose files to copy…</button>
+        <button id="import-folder" class="secondary" disabled>Choose a folder…</button>
+      </section>
+      <section id="clone-panel" hidden aria-label="Clone a physical drive">
+        <h3>Make a verified copy of an external drive</h3>
+        <p>This copies the entire disk, including partitions and the Pi operating system if present. The destination must be at least as large as the full source disk. It does not shrink partitions to fit a smaller drive.</p>
+        <p class="warning"><strong>The destination’s partition layout and data will be overwritten.</strong> Use a spare external disk. System disks and the selected Library content drive are protected. Run this app from the computer, rather than from either drive being cloned.</p>
+        <button id="clone-scan" class="secondary">Scan external disks</button>
+        <div class="clone-fields"><label>Source disk<select id="clone-source"><option value="">Scan first…</option></select></label><label>Destination to overwrite<select id="clone-destination"><option value="">Scan first…</option></select></label></div>
+        <p id="clone-summary"></p><label>Type <strong id="clone-confirm-label">ERASE destination-ID</strong> to confirm<input id="clone-confirmation" type="text" autocomplete="off" spellcheck="false"></label>
+        <div class="clone-actions"><button id="clone-start" disabled>Erase destination and clone</button><button id="clone-cancel" class="secondary" hidden>Cancel incomplete clone</button></div>
+        <progress id="clone-progress" max="100" value="0" aria-label="Drive clone progress"></progress><p id="clone-message" role="status" aria-live="polite"></p>
+        <p class="hint">The operating system will request administrator approval. Both drives are safely unmounted before copying; the destination is read back and SHA-256 verified afterward. Cancelling or losing power leaves an incomplete destination. Keep duplicate Library drives apart when booting the Library.</p>
+      </section>
+    </section>
+    <section id="routing-panel" class="panel" hidden><h2>Choose your routing region</h2><p>Choose a verified downloaded region for the next Library startup. This does not change directions on this computer. Leave space for the active routing copy.</p><p id="routing-status" role="status"></p><div id="routing-downloads"></div></section>
+    <section class="panel" aria-labelledby="queue-title"><div class="section-heading"><h2 id="queue-title">Transfer queue</h2><span id="queue-count" class="badge">0 active</span></div><div id="jobs"><p>No transfers queued yet.</p></div></section>
+    <footer>Downloads use this computer’s internet connection. Imports and cloning work offline.<br>Cancelled downloads retain resumable data. Finish or cancel all work before closing, then safely eject the USB.<br>Return the content drive to your Library and restart it to make newly added content available.</footer>
+  </main>
+</body>
+</html>
