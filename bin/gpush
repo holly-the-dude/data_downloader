@@ -1,0 +1,6 @@
+read -p "Enter commit message >" commit
+echo $commit
+git add -A . 
+git commit -m "$commit"
+git push 
+
